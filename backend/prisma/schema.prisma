@@ -1,0 +1,194 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  FAILED
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+}
+
+model User {
+  id            Int       @id @default(autoincrement())
+  name          String
+  email         String    @unique
+  phone         String?
+  password_hash String
+  role          Role      @default(USER)
+  is_verified   Boolean   @default(false)
+  created_at    DateTime  @default(now())
+  updated_at    DateTime  @updatedAt
+  events        Event[]   @relation("OrganizerEvents")
+  bookings      Booking[]
+
+  @@map("users")
+}
+
+model EventCategory {
+  id     Int     @id @default(autoincrement())
+  name   String  @unique
+  events Event[]
+
+  @@map("event_categories")
+}
+
+model Event {
+  id              Int           @id @default(autoincrement())
+  organizer_id    Int
+  category_id     Int
+  title           String
+  description     String        @db.Text
+  venue_name      String
+  address         String
+  latitude        Float?
+  longitude       Float?
+  start_datetime  DateTime
+  end_datetime    DateTime
+  ticket_price    Decimal       @db.Decimal(10, 2)
+  total_seats     Int
+  available_seats Int
+  banner_url      String?
+  status          EventStatus   @default(DRAFT)
+  created_at      DateTime      @default(now())
+  updated_at      DateTime      @updatedAt
+  
+  organizer       User          @relation("OrganizerEvents", fields: [organizer_id], references: [id])
+  category        EventCategory @relation(fields: [category_id], references: [id])
+  bookings        Booking[]
+
+  @@map("events")
+}
+
+model Booking {
+  id             Int           @id @default(autoincrement())
+  booking_code   String        @unique
+  user_id        Int
+  event_id       Int
+  quantity       Int
+  total_amount   Decimal       @db.Decimal(10, 2)
+  booking_status BookingStatus @default(PENDING)
+  payment_status PaymentStatus @default(PENDING)
+  created_at     DateTime      @default(now())
+  updated_at     DateTime      @updatedAt
+
+  user           User          @relation(fields: [user_id], references: [id])
+  event          Event         @relation(fields: [event_id], references: [id])
+  tickets        BookingTicket[]
+  payments       Payment[]
+
+  @@map("bookings")
+}
+
+model BookingTicket {
+  id            Int       @id @default(autoincrement())
+  booking_id    Int
+  ticket_code   String    @unique
+  qr_code       String    @db.Text
+  is_checked_in Boolean   @default(false)
+  checked_in_at DateTime?
+  created_at    DateTime  @default(now())
+
+  booking       Booking   @relation(fields: [booking_id], references: [id])
+
+  @@map("booking_tickets")
+}
+
+model Payment {
+  id                 Int           @id @default(autoincrement())
+  booking_id         Int
+  gateway            String        @default("razorpay")
+  gateway_order_id   String?
+  gateway_payment_id String?
+  gateway_signature  String?
+  amount             Decimal       @db.Decimal(10, 2)
+  currency           String        @default("INR")
+  status             PaymentStatus @default(PENDING)
+  paid_at            DateTime?
+  created_at         DateTime      @default(now())
+
+  booking            Booking       @relation(fields: [booking_id], references: [id])
+
+  @@map("payments")
+}
+
+model Refund {
+  id                Int      @id @default(autoincrement())
+  payment_id        Int
+  amount            Decimal  @db.Decimal(10, 2)
+  reason            String?
+  status            String   @default("PENDING") // PENDING, COMPLETED, FAILED
+  gateway_refund_id String?
+  created_at        DateTime @default(now())
+  updated_at        DateTime @updatedAt
+
+  @@map("refunds")
+}
+
+model Notification {
+  id         Int      @id @default(autoincrement())
+  user_id    Int
+  title      String
+  message    String   @db.Text
+  is_read    Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  @@map("notifications")
+}
+
+model EmailLog {
+  id         Int      @id @default(autoincrement())
+  to         String
+  subject    String
+  status     String   // SENT, FAILED
+  response   String?  @db.Text
+  created_at DateTime @default(now())
+
+  @@map("email_logs")
+}
+
+model WhatsappLog {
+  id         Int      @id @default(autoincrement())
+  phone      String
+  message    String   @db.Text
+  status     String   // SENT, FAILED
+  response   String?  @db.Text
+  created_at DateTime @default(now())
+
+  @@map("whatsapp_logs")
+}
+
+model Setting {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String @db.Text
+
+  @@map("settings")
+}
