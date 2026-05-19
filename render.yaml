@@ -9,7 +9,7 @@ services:
     name: eventease
     plan: free
     runtime: node
-    buildCommand: cd backend && npm install && cd ../frontend && npm install && npm run build && cp -r dist ../backend/client && cd ../backend && npx prisma generate && npx prisma db push
+    buildCommand: cd backend && npm install && cd ../frontend && npm install && npm run build && cp -r dist ../backend/client && cd ../backend && npx prisma generate && npx prisma db push && node seed_events.js
     startCommand: cd backend && node src/index.js
     envVars:
       - key: NODE_ENV

@@ -42,7 +42,7 @@ async function main() {
 
   // 2.5 Clear existing data in correct order
   try { await prisma.payment.deleteMany(); } catch (e) {}
-  try { await prisma.ticket.deleteMany(); } catch (e) {}
+  try { await prisma.bookingTicket.deleteMany(); } catch (e) {}
   try { await prisma.booking.deleteMany(); } catch (e) {}
   try { await prisma.event.deleteMany(); } catch (e) {}
 
