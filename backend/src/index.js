@@ -45,7 +45,7 @@ if (process.env.NODE_ENV === 'production') {
   app.use(express.static(frontendBuildPath));
 
   // All non-API routes serve the React app (for client-side routing)
-  app.get('*', (req, res) => {
+  app.get('*any', (req, res) => {
     if (!req.path.startsWith('/api')) {
       res.sendFile(path.join(frontendBuildPath, 'index.html'));
     }
