@@ -1,0 +1,162 @@
+{
+  "users": [
+    {
+      "id": 4,
+      "name": "john",
+      "email": "john@gmail.com",
+      "phone": "37497937",
+      "password_hash": "$2b$10$5ztIg6oGug7JPwif3/EuCORiIKz49qCRji1ecXD8w070YkHgvRDkC",
+      "role": "USER",
+      "is_verified": false,
+      "created_at": "2026-05-16T08:51:54.409Z",
+      "updated_at": "2026-05-19T06:01:35.830Z"
+    },
+    {
+      "id": 1,
+      "name": "Thanseeh Ayaniyad",
+      "email": "thanseeh756@gmail.com",
+      "phone": "+917025888756",
+      "password_hash": "$2b$10$s0ncyhNng3.E24CQdEswZOAIvDV74zjBhfucdIgkOfGjWI/NfGL0K",
+      "role": "ADMIN",
+      "is_verified": true,
+      "created_at": "2026-05-16T08:24:39.642Z",
+      "updated_at": "2026-05-19T08:22:20.927Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Music"
+    },
+    {
+      "id": 2,
+      "name": "Technology"
+    },
+    {
+      "id": 3,
+      "name": "Sports"
+    },
+    {
+      "id": 4,
+      "name": "Arts & Culture"
+    },
+    {
+      "id": 5,
+      "name": "Food & Drink"
+    },
+    {
+      "id": 6,
+      "name": "Business"
+    }
+  ],
+  "events": [
+    {
+      "id": 11,
+      "organizer_id": 1,
+      "category_id": 1,
+      "title": "Neon Nights Music Festival",
+      "description": "Experience a night of electronic bliss with top DJs from around the world. Stunning visuals and immersive sound.",
+      "venue_name": "Grand Arena",
+      "address": "Skyline Plaza, Sector 12, Bengaluru",
+      "latitude": null,
+      "longitude": null,
+      "start_datetime": "2026-07-15T18:00:00.000Z",
+      "end_datetime": "2026-07-15T23:59:00.000Z",
+      "ticket_price": "1499",
+      "total_seats": 500,
+      "available_seats": 500,
+      "banner_url": "/images/music.png",
+      "status": "PUBLISHED",
+      "created_at": "2026-05-19T08:22:21.085Z",
+      "updated_at": "2026-05-19T08:22:21.085Z"
+    },
+    {
+      "id": 12,
+      "organizer_id": 1,
+      "category_id": 2,
+      "title": "Global Tech Summit 2026",
+      "description": "The premier event for innovators and developers. Keynotes from industry leaders on AI, Blockchain, and Future Tech.",
+      "venue_name": "Innovation Hub",
+      "address": "Cyber City Phase II, Gurgaon",
+      "latitude": null,
+      "longitude": null,
+      "start_datetime": "2026-08-20T09:00:00.000Z",
+      "end_datetime": "2026-08-22T17:00:00.000Z",
+      "ticket_price": "2999",
+      "total_seats": 1000,
+      "available_seats": 1000,
+      "banner_url": "/images/tech.png",
+      "status": "PUBLISHED",
+      "created_at": "2026-05-19T08:22:21.097Z",
+      "updated_at": "2026-05-19T08:22:21.097Z"
+    },
+    {
+      "id": 13,
+      "organizer_id": 1,
+      "category_id": 5,
+      "title": "Culinary Masterclass: Italian Cuisine",
+      "description": "Join Chef Marco for a hands-on journey through authentic Italian cooking. Learn secrets of handmade pasta and desserts.",
+      "venue_name": "The Gourmet Kitchen",
+      "address": "Olive Street, South Mumbai",
+      "latitude": null,
+      "longitude": null,
+      "start_datetime": "2026-06-10T11:00:00.000Z",
+      "end_datetime": "2026-06-10T15:00:00.000Z",
+      "ticket_price": "1999",
+      "total_seats": 50,
+      "available_seats": 50,
+      "banner_url": "/images/food.png",
+      "status": "PUBLISHED",
+      "created_at": "2026-05-19T08:22:21.101Z",
+      "updated_at": "2026-05-19T08:22:21.101Z"
+    },
+    {
+      "id": 14,
+      "organizer_id": 1,
+      "category_id": 4,
+      "title": "Street Art & Graffiti Workshop",
+      "description": "Unleash your creativity. Learn graffiti techniques from renowned street artists in this urban workshop.",
+      "venue_name": "The Art Yard",
+      "address": "Old Town Square, Kochi",
+      "latitude": null,
+      "longitude": null,
+      "start_datetime": "2026-09-05T10:00:00.000Z",
+      "end_datetime": "2026-09-05T18:00:00.000Z",
+      "ticket_price": "799",
+      "total_seats": 100,
+      "available_seats": 100,
+      "banner_url": "/images/art.png",
+      "status": "PUBLISHED",
+      "created_at": "2026-05-19T08:22:21.103Z",
+      "updated_at": "2026-05-19T08:22:21.103Z"
+    },
+    {
+      "id": 15,
+      "organizer_id": 1,
+      "category_id": 3,
+      "title": "Championship Football Finals",
+      "description": "The ultimate showdown. Witness the top two teams battle for glory in this high-octane football finale.",
+      "venue_name": "City Stadium",
+      "address": "Stadium Road, Chennai",
+      "latitude": null,
+      "longitude": null,
+      "start_datetime": "2026-10-12T16:00:00.000Z",
+      "end_datetime": "2026-10-12T20:00:00.000Z",
+      "ticket_price": "499",
+      "total_seats": 5000,
+      "available_seats": 5000,
+      "banner_url": "/images/sports.png",
+      "status": "PUBLISHED",
+      "created_at": "2026-05-19T08:22:21.105Z",
+      "updated_at": "2026-05-19T08:22:21.105Z"
+    }
+  ],
+  "bookings": [],
+  "bookingTickets": [],
+  "payments": [],
+  "refunds": [],
+  "notifications": [],
+  "emailLogs": [],
+  "whatsappLogs": [],
+  "settings": []
+}
