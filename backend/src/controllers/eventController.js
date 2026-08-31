@@ -65,7 +65,7 @@ export const getEvents = async (req, res) => {
     res.json(events);
   } catch (error) {
     console.error('Get Events Error:', error);
-    res.status(500).json({ message: 'Internal Server Error' });
+    res.status(500).json({ message: 'Internal Server Error', error: error.message, stack: error.stack });
   }
 };
 
